@@ -1,0 +1,47 @@
+/* Fundal animat cu stele */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 3px 3px;
+    animation: moveStars 100s linear infinite;
+    opacity: 0.8;
+}
+
+/* Mișcare stele */
+@keyframes moveStars {
+    from { transform: translate(0,0); }
+    to { transform: translate(-50%, -50%); }
+}
+.stars::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #ffdd57 1px, transparent 1px);
+    background-size: 5px 5px;
+    animation: moveParticles 150s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes moveParticles {
+    from { transform: translate(0,0); }
+    to { transform: translate(50%, 50%); }
+}
+header, .container, nav, footer {
+    position: relative;
+    z-index: 1;
+}
